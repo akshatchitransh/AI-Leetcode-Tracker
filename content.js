@@ -62,13 +62,13 @@ let problemName = "";
 function getProblemNameFromURL() {
     const url = window.location.pathname;
 
-    // Extract the slug between /problems/ and next /
+    
     const match = url.match(/\/problems\/([^\/]+)\//);
 
     if (match) {
-        let slug = match[1]; // e.g. "recover-binary-search-tree"
+        let slug = match[1]; 
 
-        // Convert to formatted name
+       
         problemName = slug
             .split('-')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -87,12 +87,12 @@ getProblemNameFromURL();
 let linkTexts = [];
 
 function extractLinkTexts() {
-   
+    
     const elements = document.getElementsByClassName("no-underline hover:text-current relative inline-flex items-center justify-center text-caption px-2 py-1 gap-1 rounded-full bg-fill-secondary text-text-secondary");
 
    
     Array.from(elements).forEach(element => {
-       
+        
         linkTexts.push(element.innerText);
     });
 
@@ -183,12 +183,12 @@ const observer = new MutationObserver(() => {
     if (resultPanel) {
         console.log("Result panel detected...");
 
-        submissionTriggered = false; // stop further triggers immediately
+        submissionTriggered = false;
 
         setTimeout(() => {
             captureData();
             console.log("Data captured ✅");
-        }, 7000); // shorter + safer
+        }, 7000); 
     }
 });
 
